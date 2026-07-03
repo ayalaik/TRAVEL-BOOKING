@@ -1,0 +1,69 @@
+﻿@model TravelBookingApp.Models.TravelPackage
+
+@{
+    ViewData["Title"] = Model.Title;
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-6">
+            @if (!string.IsNullOrEmpty(Model.ImageUrl))
+            {
+                <img src="@Model.ImageUrl" class="img-fluid rounded shadow" alt="@Model.Title" />
+            }
+            else
+            {
+                <img src="https://via.placeholder.com/600x400?text=@Model.Title" class="img-fluid rounded shadow" alt="@Model.Title" />
+            }
+        </div>
+
+        <div class="col-md-6">
+            <h2 class="mb-3">@Model.Title</h2>
+            <p class="text-muted">📍 @Model.Destination?.Name, @Model.Destination?.Country</p>
+            <p>@Model.Description</p>
+
+            <!-- Tableau récapitulatif -->
+            <table class="table table-bordered">
+                <tr>
+                    <th>Durée</th>
+                    <td>@Model.Duration jour@(Model.Duration > 1 ? "s" : "")</td>
+                </tr>
+                <tr>
+                    <th>Prix par personne</th>
+                    <td><strong>@Model.Price.ToString("C0")</strong></td>
+                </tr>
+                <tr>
+                    <th>Disponibilité</th>
+                    <td>
+                        @if (Model.IsAvailable)
+                        {
+                            <span class="text-success">✅ Disponible</span>
+                        }
+                        else
+                        {
+                            <span class="text-danger">❌ Indisponible</span>
+                        }
+                    </td>
+                </tr>
+            </table>
+
+            <!-- Boutons -->
+            <div class="d-flex gap-2 mt-3">
+                @if (Model.IsAvailable)
+                {
+                    <a asp-controller="Booking" asp-action="Create" asp-route-packageId="@Model.Id" class="btn btn-primary btn-lg">
+                        🛒 Réserver maintenant
+                    </a>
+                }
+                else
+                {
+                    <button class="btn btn-secondary btn-lg" disabled>Indisponible</button>
+                }
+
+                <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                    ← Retour à l’accueil
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

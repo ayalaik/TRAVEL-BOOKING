@@ -1,0 +1,13 @@
+﻿@model TravelBookingApp.Models.ApplicationUser
+
+@{
+    ViewData["Title"] = "Mon profil";
+}
+
+<h2>Mon profil</h2>
+
+<p><strong>Nom :</strong> @Model.FullName</p>
+<p><strong>Email :</strong> @Model.Email</p>
+<p><strong>Date d’inscription :</strong> @Model.CreatedAt.ToShortDateString()</p>
+
+<a asp-controller="Account" asp-action="Edit" class="btn btn-primary">Modifier</a>

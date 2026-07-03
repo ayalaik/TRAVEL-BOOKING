@@ -1,0 +1,44 @@
+﻿@model IEnumerable<TravelBookingApp.Models.TravelPackage>
+
+@{
+    ViewData["Title"] = "Gestion des packages";
+}
+
+<h2>Gestion des packages</h2>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+
+<p>
+    <a asp-action="CreatePackage" class="btn btn-success">Nouveau package</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Titre</th>
+            <th>Destination</th>
+            <th>Prix</th>
+            <th>Durée</th>
+            <th>Disponible</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Title</td>
+                <td>@item.Destination?.Name</td>
+                <td>@item.Price.ToString("C0")</td>
+                <td>@item.Duration j</td>
+                <td>@(item.IsAvailable ? "✅" : "❌")</td>
+                <td>
+                    <a asp-action="EditPackage" asp-route-id="@item.Id" class="btn btn-sm btn-warning">Modifier</a>
+                    <a asp-action="DeletePackage" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

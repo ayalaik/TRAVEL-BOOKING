@@ -1,0 +1,30 @@
+﻿@model TravelBookingApp.Models.TravelPackage
+
+@{
+    ViewData["Title"] = "Supprimer le package";
+}
+
+<h2>Supprimer le package</h2>
+
+<h4>Êtes-vous sûr de vouloir supprimer ce package ?</h4>
+
+<div class="card mb-3" style="width: 22rem;">
+    @if (!string.IsNullOrEmpty(Model.ImageUrl))
+    {
+        <img src="@Model.ImageUrl" class="card-img-top" alt="@Model.Title" style="height:200px; object-fit:cover;" />
+    }
+    <div class="card-body">
+        <h5 class="card-title">@Model.Title</h5>
+        <p class="text-muted">@Model.Destination?.Name, @Model.Destination?.Country</p>
+        <p class="card-text">@Model.Description</p>
+        <p><strong>Prix :</strong> @Model.Price.ToString("C0")</p>
+        <p><strong>Durée :</strong> @Model.Duration jour@(Model.Duration > 1 ? "s" : "")</p>
+    </div>
+</div>
+
+<form asp-action="DeletePackage" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a asp-action="Packages" class="btn btn-secondary">Annuler</a>
+</form>

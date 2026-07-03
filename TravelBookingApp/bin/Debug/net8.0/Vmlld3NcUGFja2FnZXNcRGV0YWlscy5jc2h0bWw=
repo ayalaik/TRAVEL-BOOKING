@@ -1,0 +1,8 @@
+﻿@model TravelBookingApp.Models.TravelPackage
+@{
+    ViewData["Title"] = Model.Title;
+}
+<h2>@Model.Title</h2>
+<p>@Model.Description</p>
+<p><strong>Prix :</strong> @Model.Price.ToString("C0")</p>
+<a asp-controller="Booking" asp-action="Create" asp-route-packageId="@Model.Id" class="btn btn-primary">Réserver</a>

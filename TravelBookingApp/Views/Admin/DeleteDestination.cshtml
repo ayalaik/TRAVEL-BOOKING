@@ -1,0 +1,24 @@
+﻿@model TravelBookingApp.Models.Destination
+
+@{
+    ViewData["Title"] = "Supprimer la destination";
+}
+
+<h2>Supprimer la destination</h2>
+
+<h4>Êtes-vous sûr de vouloir supprimer cette destination ?</h4>
+
+<div class="card mb-3" style="width: 22rem;">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="text-muted">@Model.Country</p>
+        <p class="card-text">@Model.Description</p>
+    </div>
+</div>
+
+<form asp-action="DeleteDestination" method="post">
+    @Html.AntiForgeryToken()
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Confirmer la suppression</button>
+    <a asp-action="Destinations" class="btn btn-secondary">Annuler</a>
+</form>

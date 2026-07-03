@@ -1,0 +1,63 @@
+﻿@model TravelBookingApp.Models.Booking
+@{
+    var package = ViewBag.Package as TravelBookingApp.Models.TravelPackage;
+    ViewData["Title"] = package != null ? $"Réserver - {package.Title}" : "Réservation";
+}
+
+<div class="container mt-4">
+    @if (package != null)
+    {
+        <h2>🛒 Réservation : @package.Title</h2>
+        <p class="text-muted">📍 @package.Destination?.Name, @package.Destination?.Country</p>
+
+        <form asp-action="Create" method="post" class="row g-3">
+            @Html.AntiForgeryToken()
+            <input type="hidden" name="packageId" value="@package.Id" />
+
+            <div class="col-md-6">
+                <label class="form-label">📅 Date de départ</label>
+                <input type="date" name="travelStartDate" class="form-control" min="@DateTime.Now.AddDays(1).ToString("yyyy-MM-dd")" required />
+            </div>
+
+            <div class="col-md-6">
+                <label class="form-label">👥 Nombre de personnes</label>
+                <input type="number" name="numberOfPersons" class="form-control" min="1" max="10" value="1" required />
+            </div>
+
+            <div class="col-12">
+                <label class="form-label">💬 Remarques (optionnel)</label>
+                <textarea asp-for="Remarks" class="form-control" rows="3"></textarea>
+            </div>
+
+            <div class="col-12">
+                <div class="alert alert-info">
+                    <strong>Prix total estimé : <span id="totalPrice">@package.Price.ToString("C0")</span></strong>
+                </div>
+            </div>
+
+            <div class="col-12 d-flex gap-2">
+                <button type="submit" class="btn btn-success btn-lg">Continuer vers le paiement</button>
+                <a asp-controller="Package" asp-action="Details" asp-route-id="@package.Id" class="btn btn-outline-secondary btn-lg">← Retour</a>
+            </div>
+        </form>
+
+        @section Scripts {
+        <script>
+            const pricePerPerson = @package.Price;
+            function updateTotal() {
+                const persons = document.querySelector('[name="numberOfPersons"]').value;
+                const total = pricePerPerson * persons;
+                document.getElementById('totalPrice').textContent = new Intl.NumberFormat('fr-FR', { style: 'currency', currency: 'MAD' }).format(total);
+            }
+            document.querySelector('[name="numberOfPersons"]').addEventListener('input', updateTotal);
+        </script>
+        }
+    }
+    else
+    {
+        <div class="alert alert-danger">
+            Aucun package sélectionné. Veuillez revenir à la page précédente.
+        </div>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Retour à l’accueil</a>
+    }
+</div>

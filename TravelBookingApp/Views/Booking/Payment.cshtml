@@ -1,0 +1,43 @@
+﻿@model TravelBookingApp.Models.Booking
+@{
+    ViewData["Title"] = "Paiement";
+}
+
+<div class="container mt-4">
+    <h2>💳 Paiement sécurisé</h2>
+    <p>Réservation n° <strong>@Model.Id</strong> pour <strong>@Model.Package.Title</strong></p>
+
+    <div class="alert alert-info">
+        <strong>Montant total : @Model.TotalPrice.ToString("C0")</strong>
+    </div>
+
+    <form asp-action="Pay" method="post" class="row g-3">
+        @Html.AntiForgeryToken()
+        <input type="hidden" name="id" value="@Model.Id" />
+
+        <div class="col-md-6">
+            <label class="form-label">Nom sur la carte</label>
+            <input type="text" name="cardName" class="form-control" required />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Numéro de carte</label>
+            <input type="text" name="cardNumber" class="form-control" placeholder="1234 5678 9012 3456" required />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">Date d’expiration</label>
+            <input type="month" name="expiryDate" class="form-control" required />
+        </div>
+
+        <div class="col-md-6">
+            <label class="form-label">CVV</label>
+            <input type="text" name="cvv" class="form-control" placeholder="123" required />
+        </div>
+
+        <div class="col-12 d-flex gap-2">
+            <button type="submit" class="btn btn-success btn-lg">💳 Payer maintenant</button>
+            <a asp-controller="Booking" asp-action="Create" asp-route-packageId="@Model.PackageId" class="btn btn-outline-secondary btn-lg">← Retour</a>
+        </div>
+    </form>
+</div>
